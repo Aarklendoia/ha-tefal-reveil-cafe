@@ -1,44 +1,44 @@
-# Tefal Réveil Café pour Home Assistant
+# Tefal Réveil Café for Home Assistant
 
-Pilote en local, par Bluetooth, la cafetière Tefal Réveil Café dont l'application officielle a été retirée. Projet indépendant, sans lien avec Tefal ni le Groupe SEB.
+Drives the Tefal Réveil Café coffee maker locally, over Bluetooth, now that its official app has been withdrawn. An independent project, not affiliated with Tefal or Groupe SEB.
 
-> **Version 0.2.** Association, lecture de l'état, mise à l'heure et lancement vérifiés sur une vraie machine.
+> **Version 0.2.** Pairing, reading the state, setting the clock and starting a brew have been checked on a real machine.
 
-## Attention
+## Warning
 
-Le lancement à distance fait chauffer la machine sans vérifier l'eau, le café ni la verseuse. Ne lancez un café que si tout est prêt.
+Starting a brew remotely heats the machine without checking the water, the coffee or the jug. Only start a brew when everything is ready.
 
-## Entités
+## Entities
 
-- **Café** : interrupteur qui lance et arrête la machine
-- **État** : veille, café en cours, maintien au chaud, association
-- **Arrêt automatique dans**, **Prochain café programmé**
-- **Détartrage à faire** (au-delà de 40 utilisations, comme l'application), compteurs d'utilisations
-- Boutons **Mettre à l'heure** et **Remettre à zéro le compteur de détartrage**
+- **Coffee**: a switch that starts and stops the machine
+- **Status**: standby, brewing, keeping warm, pairing
+- **Time until auto-off**, **Next programmed coffee**
+- **Descaling due** (after 40 uses, as in the app), **Uses since descaling**, **Total uses**
+- **Set clock** and **Reset descaling counter** buttons
 
-Les programmes de la machine sont lus, pas modifiés. L'horloge est remise à l'heure automatiquement, comme le faisait l'application, car la machine la perd à chaque coupure de courant.
+The machine's programmes are read, not changed. The clock is set automatically, as the app did, because the machine loses it at every power cut.
 
-## Tester sans Home Assistant
+## Testing without Home Assistant
 
-Depuis un ordinateur Linux avec Bluetooth, près de la cafetière :
+From a Linux computer with Bluetooth, near the coffee maker:
 
 ```bash
 uv run --with bleak --with bleak-retry-connector tools/probe.py scan
-uv run --with bleak --with bleak-retry-connector tools/probe.py state -v   # ne fait que lire
-uv run --with bleak --with bleak-retry-connector tools/probe.py start -v   # demande confirmation
+uv run --with bleak --with bleak-retry-connector tools/probe.py state -v   # only reads
+uv run --with bleak --with bleak-retry-connector tools/probe.py start -v   # asks for confirmation
 ```
 
-Pour la première association, débranchez et rebranchez la cafetière, faites un appui court sur **Prog**, puis lancez `state` aussitôt.
+To pair for the first time, unplug the coffee maker and plug it back in, press **Prog** briefly, then run `state` straight away.
 
-## Installer
+## Installation
 
-1. Il faut un adaptateur Bluetooth reconnu par Home Assistant, ou un proxy Bluetooth ESPHome avec connexions actives. Les relais Bluetooth des Shelly ne suffisent pas.
-2. Copiez `custom_components/tefal_reveil_cafe` dans le dossier `custom_components` de Home Assistant, puis redémarrez.
-3. La cafetière est proposée dans **Paramètres > Appareils et services**.
+1. You need a Bluetooth adapter supported by Home Assistant, or an ESPHome Bluetooth proxy with active connections. Shelly Bluetooth relays are not enough.
+2. Copy `custom_components/tefal_reveil_cafe` into Home Assistant's `custom_components` folder, then restart.
+3. The coffee maker is offered in **Settings > Devices & services**.
 
-La machine reste connectée à Home Assistant.
+The machine stays connected to Home Assistant.
 
-## Développer
+## Development
 
 ```bash
 pip install -r requirements_test.txt ruff
@@ -46,4 +46,4 @@ pytest
 ruff check . && ruff format --check .
 ```
 
-Le protocole est décrit dans [docs/PROTOCOL.md](docs/PROTOCOL.md).
+The protocol is described in [docs/PROTOCOL.md](docs/PROTOCOL.md).
