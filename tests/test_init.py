@@ -81,6 +81,20 @@ async def test_entities_and_switch(hass, machine, entry) -> None:
     assert value(hass, "switch", "coffee") == "off"
 
 
+async def test_programs_attribute(hass, machine, entry) -> None:
+    sensor = entity(hass, "sensor", "next_program")
+    assert hass.states.get(sensor).attributes["programs"] == []
+    machine.programs[0] = bytes([0xFF, 0xFF, 7, 15]) + bytes([0xFF] * 10)
+    machine.programs[1] = bytes([6 | 0x20, 45]) + bytes([0xFF] * 12)
+    async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=61))
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert hass.states.get(sensor).attributes["programs"] == [
+        {"weekday": 0, "time": "06:45", "one_shot": True},
+        {"weekday": 1, "time": "07:15", "one_shot": False},
+    ]
+    assert value(hass, "sensor", "next_program") != "unknown"
+
+
 async def test_buttons(hass, machine, entry) -> None:
     for key in ("reset_descaling", "sync_clock"):
         await hass.services.async_call(

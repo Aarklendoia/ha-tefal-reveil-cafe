@@ -12,7 +12,7 @@ Starting a brew remotely heats the machine without checking the water, the coffe
 
 - **Coffee**: a switch that starts and stops the machine
 - **Status**: standby, brewing, keeping warm, pairing
-- **Time until auto-off**, **Next programmed coffee**
+- **Time until auto-off**, **Next programmed coffee**, with every programmed start in its `programs` attribute (`weekday` 0 is Monday)
 - **Descaling due** (after 40 uses, as in the app), **Uses since descaling**, **Total uses**
 - **Set clock** and **Reset descaling counter** buttons
 
