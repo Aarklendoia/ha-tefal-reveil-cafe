@@ -1,0 +1,78 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Choose the machine",
+        "data": {
+          "address": "Machine"
+        },
+        "data_description": {
+          "address": "Coffee maker found over Bluetooth."
+        }
+      },
+      "pair": {
+        "title": "Pair the machine",
+        "description": "1. Unplug the coffee maker, then plug it back in.\n2. Press the Prog button briefly: the blue light starts blinking.\n3. Select Submit straight away."
+      }
+    },
+    "error": {
+      "cannot_connect": "The coffee maker did not answer. Repeat the steps and check that a Bluetooth adapter or proxy is close enough."
+    },
+    "abort": {
+      "no_devices_found": "No Réveil Café found. Check that it is plugged in and close to a Bluetooth adapter or an active Bluetooth proxy.",
+      "already_configured": "This machine is already configured.",
+      "already_in_progress": "This machine is already being configured."
+    }
+  },
+  "entity": {
+    "switch": {
+      "coffee": {
+        "name": "Coffee"
+      }
+    },
+    "button": {
+      "sync_clock": {
+        "name": "Set clock"
+      },
+      "reset_descaling": {
+        "name": "Reset descaling counter"
+      }
+    },
+    "binary_sensor": {
+      "descaling": {
+        "name": "Descaling due"
+      }
+    },
+    "sensor": {
+      "phase": {
+        "name": "Status",
+        "state": {
+          "standby": "Standby",
+          "brewing": "Brewing",
+          "keep_warm": "Keeping warm",
+          "pairing": "Pairing"
+        }
+      },
+      "auto_off": {
+        "name": "Time until auto-off"
+      },
+      "next_program": {
+        "name": "Next programmed coffee"
+      },
+      "cycles_since_descaling": {
+        "name": "Uses since descaling",
+        "unit_of_measurement": "uses"
+      },
+      "total_cycles": {
+        "name": "Total uses",
+        "unit_of_measurement": "uses"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The coffee maker did not carry out the command: {error}"
+    }
+  }
+}

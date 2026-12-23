@@ -1,0 +1,20 @@
+{
+  "domain": "tefal_reveil_cafe",
+  "name": "Tefal Réveil Café",
+  "bluetooth": [
+    {
+      "connectable": true,
+      "service_uuid": "86aeb3e0-5849-11e3-86a9-0002a5d5c51b"
+    }
+  ],
+  "codeowners": ["@Aarklendoia"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/Aarklendoia/ha-tefal-reveil-cafe",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/Aarklendoia/ha-tefal-reveil-cafe/issues",
+  "loggers": ["custom_components.tefal_reveil_cafe"],
+  "requirements": [],
+  "version": "0.2.0"
+}

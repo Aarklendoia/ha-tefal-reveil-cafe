@@ -1,0 +1,16 @@
+{
+  "entity": {
+    "switch": {"coffee": {"default": "mdi:coffee-maker"}},
+    "button": {
+      "sync_clock": {"default": "mdi:clock-check-outline"},
+      "reset_descaling": {"default": "mdi:water-sync"}
+    },
+    "sensor": {
+      "phase": {"default": "mdi:coffee"},
+      "auto_off": {"default": "mdi:timer-off-outline"},
+      "next_program": {"default": "mdi:calendar-clock"},
+      "cycles_since_descaling": {"default": "mdi:counter"},
+      "total_cycles": {"default": "mdi:counter"}
+    }
+  }
+}

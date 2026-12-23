@@ -1,0 +1,78 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Choisir la cafetière",
+        "data": {
+          "address": "Cafetière"
+        },
+        "data_description": {
+          "address": "Cafetière détectée en Bluetooth."
+        }
+      },
+      "pair": {
+        "title": "Associer la cafetière",
+        "description": "1. Débranchez la cafetière, puis rebranchez-la.\n2. Appuyez brièvement sur le bouton Prog : la lumière bleue clignote.\n3. Validez aussitôt."
+      }
+    },
+    "error": {
+      "cannot_connect": "La cafetière n'a pas répondu. Recommencez les étapes et vérifiez qu'un adaptateur ou un proxy Bluetooth est assez proche."
+    },
+    "abort": {
+      "no_devices_found": "Aucune Réveil Café détectée. Vérifiez qu'elle est branchée et proche d'un adaptateur Bluetooth ou d'un proxy Bluetooth actif.",
+      "already_configured": "Cette cafetière est déjà configurée.",
+      "already_in_progress": "Cette cafetière est déjà en cours de configuration."
+    }
+  },
+  "entity": {
+    "switch": {
+      "coffee": {
+        "name": "Café"
+      }
+    },
+    "button": {
+      "sync_clock": {
+        "name": "Mettre à l'heure"
+      },
+      "reset_descaling": {
+        "name": "Remettre à zéro le compteur de détartrage"
+      }
+    },
+    "binary_sensor": {
+      "descaling": {
+        "name": "Détartrage à faire"
+      }
+    },
+    "sensor": {
+      "phase": {
+        "name": "État",
+        "state": {
+          "standby": "Veille",
+          "brewing": "Café en cours",
+          "keep_warm": "Maintien au chaud",
+          "pairing": "Association"
+        }
+      },
+      "auto_off": {
+        "name": "Arrêt automatique dans"
+      },
+      "next_program": {
+        "name": "Prochain café programmé"
+      },
+      "cycles_since_descaling": {
+        "name": "Utilisations depuis le détartrage",
+        "unit_of_measurement": "utilisations"
+      },
+      "total_cycles": {
+        "name": "Utilisations au total",
+        "unit_of_measurement": "utilisations"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "La cafetière n'a pas exécuté la commande : {error}"
+    }
+  }
+}
