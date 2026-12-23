@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -27,6 +28,24 @@ class ReveilCafeSensorDescription(SensorEntityDescription):
     """Describes a sensor."""
 
     value_fn: Callable[[ReveilCafeData], str | int | datetime | None]
+    attr_fn: Callable[[ReveilCafeData], dict[str, Any]] | None = None
+
+
+def _programs(data: ReveilCafeData) -> dict[str, Any]:
+    """List the programmed starts, for cards: weekday 0 is Monday."""
+    slots = sorted(
+        data.programs, key=lambda slot: (slot.weekday, slot.hour, slot.minute)
+    )
+    return {
+        "programs": [
+            {
+                "weekday": slot.weekday,
+                "time": f"{slot.hour:02d}:{slot.minute:02d}",
+                "one_shot": slot.one_shot,
+            }
+            for slot in slots
+        ]
+    }
 
 
 SENSORS = (
@@ -51,6 +70,7 @@ SENSORS = (
         translation_key="next_program",
         device_class=SensorDeviceClass.TIMESTAMP,
         value_fn=lambda data: next_start(data.programs, dt_util.now()),
+        attr_fn=_programs,
     ),
     ReveilCafeSensorDescription(
         key="cycles_since_descaling",
@@ -87,3 +107,10 @@ class ReveilCafeSensor(ReveilCafeEntity, SensorEntity):
     def native_value(self) -> str | int | datetime | None:
         """Return the value."""
         return self.entity_description.value_fn(self.coordinator.data)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Return extra attributes, if the sensor has any."""
+        if self.entity_description.attr_fn is None:
+            return None
+        return self.entity_description.attr_fn(self.coordinator.data)
