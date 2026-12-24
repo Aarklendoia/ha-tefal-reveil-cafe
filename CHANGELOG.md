@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/Aarklendoia/ha-tefal-reveil-cafe/compare/v0.3.0...v0.3.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* discover the machine by its Bluetooth name too ([#6](https://github.com/Aarklendoia/ha-tefal-reveil-cafe/issues/6)) ([55b3624](https://github.com/Aarklendoia/ha-tefal-reveil-cafe/commit/55b362488be65b77c4ea61543104d1f342e77164))
+
 ## [0.3.0](https://github.com/Aarklendoia/ha-tefal-reveil-cafe/compare/v0.2.0...v0.3.0) (2026-12-23)
 
 
