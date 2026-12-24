@@ -16,7 +16,7 @@ from homeassistant.const import CONF_ADDRESS
 
 from .client import ReveilCafeClient, ReveilCafeError
 from .const import DOMAIN
-from .protocol import SERVICE_UUID
+from .protocol import LOCAL_NAME, SERVICE_UUID
 
 _LOGGER = logging.getLogger(__name__)
 TITLE = "Réveil Café"
@@ -55,7 +55,8 @@ class ReveilCafeConfigFlow(ConfigFlow, domain=DOMAIN):
         found = {
             info.address: f"{info.name} ({info.address})"
             for info in async_discovered_service_info(self.hass, connectable=True)
-            if SERVICE_UUID in info.service_uuids and info.address not in configured
+            if (SERVICE_UUID in info.service_uuids or info.name == LOCAL_NAME)
+            and info.address not in configured
         }
         if not found:
             return self.async_abort(reason="no_devices_found")

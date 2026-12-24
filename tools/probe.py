@@ -29,10 +29,14 @@ DAYS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
 
 
 async def find():
-    """Return the first machine that advertises the expected service."""
+    """Return the first machine that advertises the expected service or name."""
     print("Recherche de la cafetière (20 s maximum)…")
     return await BleakScanner.find_device_by_filter(
-        lambda _device, adv: protocol.SERVICE_UUID in adv.service_uuids, timeout=20
+        lambda device, adv: (
+            protocol.SERVICE_UUID in adv.service_uuids
+            or protocol.LOCAL_NAME in (adv.local_name, device.name)
+        ),
+        timeout=20,
     )
 
 
