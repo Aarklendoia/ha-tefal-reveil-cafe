@@ -171,12 +171,17 @@ async def test_flow_user(hass, machine) -> None:
     infos = [
         SimpleNamespace(address=ADDRESS, name="FCM", service_uuids=[SERVICE_UUID]),
         SimpleNamespace(address="11:22:33:44:55:66", name="autre", service_uuids=[]),
+        SimpleNamespace(
+            address="AA:BB:CC:00:11:22", name="CoffeeConnect", service_uuids=[]
+        ),
     ]
     with patch(f"{BASE}.config_flow.async_discovered_service_info", return_value=infos):
         result = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": SOURCE_USER}
         )
         assert result["step_id"] == "user"
+        options = result["data_schema"].schema["address"].container
+        assert set(options) == {ADDRESS, "AA:BB:CC:00:11:22"}
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"], {CONF_ADDRESS: ADDRESS}
         )

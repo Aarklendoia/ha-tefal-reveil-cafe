@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from enum import StrEnum
 
+LOCAL_NAME = "CoffeeConnect"  # Advertised name, seen on a real machine.
 SERVICE_UUID = "86aeb3e0-5849-11e3-86a9-0002a5d5c51b"
 TRANSFER_UUID = "8f8d35e0-5849-11e3-aaf2-0002a5d5c51b"
 RECEIVE_UUID = "99c183e0-5849-11e3-a1d4-0002a5d5c51b"
